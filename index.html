@@ -3,126 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-                    <title>Flutter + Supabase: The Firebase Alternative You Need to Know</title>
+    <title>Yesra Fatima - Flutter Developer Blog</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
+
+
     <div class="container">
         <!-- Main Content Column -->
         <main class="main-content">
             <!-- Header Section -->
             <header class="blog-header">
                 <div class="metadata">
-                    <span class="category">Technology</span>
-                    <span class="read-time">• 5 min read</span>
+                    <span class="category">Welcome</span>
                 </div>
-                <h1 class="blog-title">Flutter + Supabase: The Firebase Alternative You Need to Know</h1>
+                <h1 class="blog-title">Flutter Development Blog</h1>
                 <p class="author">by Yesra Fatima</p>
             </header>
 
             <!-- Blog Content -->
             <article class="blog-content">
                 <p class="intro">
-                    Supabase is an open-source backend-as-a-service (BaaS) platform that helps developers build scalable applications quickly. Supabase include features such as Database, Authentication, Storage, AI & Vectors, Realtime and Edge Functions, check out their official document.
+                    Welcome to my Flutter development blog! Here you'll find practical guides, tutorials, and insights about building beautiful, cross-platform applications with Flutter. Whether you're a beginner or an experienced developer, there's something here for everyone.
                 </p>
 
-                <h2 class="section-title">Why Use Supabase with Flutter?</h2>
+                <h2 class="section-title">📚 Available Articles</h2>
+                
+                <div class="blog-cards">
+                    <div class="blog-card">
+                        <div class="blog-card-content">
+                            <h3 class="blog-card-title">Flutter + Supabase: The Firebase Alternative You Need to Know</h3>
+                            <p class="blog-card-excerpt">
+                                Learn how to integrate Supabase with Flutter to build scalable applications with real-time database updates, built-in authentication, and seamless API generation.
+                            </p>
+                            <div class="blog-card-meta">
+                                <span class="blog-card-category">Backend Integration</span>
+                                <span class="blog-card-time">5 min read</span>
+                            </div>
+                            <a href="flutter-supabase.html" class="blog-card-link">Read Article →</a>
+                        </div>
+                    </div>
+
+                    <div class="blog-card">
+                        <div class="blog-card-content">
+                            <h3 class="blog-card-title">Adding Haptic Feedback in Your Flutter App</h3>
+                            <p class="blog-card-excerpt">
+                                Discover how to add tactile feedback to your Flutter apps in just a few lines of code. Improve user experience with subtle vibrations and haptic responses.
+                            </p>
+                            <div class="blog-card-meta">
+                                <span class="blog-card-category">User Experience</span>
+                                <span class="blog-card-time">4 min read</span>
+                            </div>
+                            <a href="haptic-feedback.html" class="blog-card-link">Read Article →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">🚀 What's Next?</h2>
                 <p class="section-text">
-                    Well the answer to this question is: Flutter is known for building beautiful, cross-platform apps. But to bring those apps to life with backend functionality like authentication, database storage, and real-time updates, you need a powerful backend — and that's where Supabase shines.
+                    I'm constantly working on new content to help Flutter developers build better apps. Topics I'm planning to cover include:
                 </p>
 
                 <div class="benefits-list">
                     <ul class="benefits">
-                        <li>Works well for mobile apps</li>
-                        <li>Fully open-source and self-hostable</li>
-                        <li>Offers instant APIs for your database</li>
-                        <li>Great documentation and growing Flutter support</li>
-                        <li>A strong Firebase alternative for devs who prefer SQL or want more control</li>
+                        <li>State management with Riverpod</li>
+                        <li>Custom animations and transitions</li>
+                        <li>Testing strategies for Flutter apps</li>
+                        <li>Performance optimization techniques</li>
+                        <li>Deployment and CI/CD pipelines</li>
                     </ul>
                 </div>
 
-                <h2 class="section-title">This is how you can connect Supabase to your Flutter app.</h2>
-
-                <div class="tips-section">
-                    <div class="tip-item">
-                        <h3 class="tip-number">1. Add Supabase Dependencies in your pubspec.yaml file</h3>
-                        <div class="code-block">
-                            <code>supabase_flutter: ^latest_version</code>
-                        </div>
-                    </div>
-
-                    <div class="tip-item">
-                        <h3 class="tip-number">2. Setup a new Supabase Project</h3>
-                        <p class="tip-text">
-                            Enter your project name and a strong database password and click Create new Project. To create a new project, you need to have an organization, if you don't have one yet, you can create it yourself there. After creating the project, it will take two to three minutes to build the database and the API.
-                        </p>
-                    </div>
-
-                    <div class="tip-item">
-                        <h3 class="tip-number">3. Initialize the Supabase client</h3>
-                        <p class="tip-text">
-                            Open lib/main.dart and edit the main function to initialize Supabase using your project URL and public API (anon) key:
-                        </p>
-                        <div class="code-block">
-                            <pre><code>import 'package:supabase_flutter/supabase_flutter.dart';
-
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-
-  await Supabase.initialize(
-    url: 'YOUR_SUPABASE_URL',
-    anonKey: 'YOUR_SUPABASE_ANON_KEY',
-  );
-  runApp(MyApp());
-}</code></pre>
-                        </div>
-                    </div>
-
-                    <div class="tip-item">
-                        <h3 class="tip-number">4. Auth Examples</h3>
-                        <p class="tip-text">Sign Up:</p>
-                        <div class="code-block">
-                            <pre><code>await Supabase.instance.client.auth.signUp(
-  email: 'test@example.com',
-  password: 'yourPassword',
-);</code></pre>
-                        </div>
-                        <p class="tip-text">Sign In:</p>
-                        <div class="code-block">
-                            <pre><code>await Supabase.instance.client.auth.signInWithPassword(
-  email: 'test@example.com',
-  password: 'yourPassword',
-);</code></pre>
-                        </div>
-                    </div>
-
-                    <div class="tip-item">
-                        <h3 class="tip-number">5. Database Operations</h3>
-                        <p class="tip-text">Inserting new records into your Supabase table:</p>
-                        <div class="code-block">
-                            <pre><code>await Supabase.instance.client
-  .from('your_table_name')
-  .insert({
-    'column1': 'value1',
-    'column2': 'value2',
-    'user_id': Supabase.instance.client.auth.currentUser?.id,
-  });</code></pre>
-                        </div>
-                        <p class="tip-text">Deleting records from your Supabase table:</p>
-                        <div class="code-block">
-                            <pre><code>await Supabase.instance.client
-  .from('your_table_name')
-  .delete()
-  .eq('id', record_id);</code></pre>
-                        </div>
-                    </div>
-                </div>
-
-                <h2 class="section-title">Conclusion</h2>
                 <p class="section-text">
-                    Integrating Supabase with Flutter opens up a world of possibilities for developers looking to build robust, scalable applications. The combination of Flutter's beautiful UI capabilities and Supabase's powerful backend services creates a development experience that's both efficient and powerful. With real-time database updates, built-in authentication, and seamless API generation, Supabase eliminates the need for complex backend infrastructure while providing the flexibility and control that modern applications require. Whether you're building a simple todo app or a complex social platform, the Flutter-Supabase integration offers the perfect balance of development speed and application performance. As the Flutter ecosystem continues to grow and Supabase expands its feature set, this powerful duo is becoming the go-to choice for developers who want to focus on creating exceptional user experiences without getting bogged down by backend complexities.
+                    Have a specific topic you'd like me to cover? Feel free to reach out through my social channels below!
                 </p>
             </article>
         </main>
